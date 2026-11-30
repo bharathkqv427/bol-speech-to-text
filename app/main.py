@@ -1,4 +1,5 @@
 import os
+import logging
 import tempfile
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
@@ -103,6 +104,7 @@ async def transcribe(audio: UploadFile = File(...)):
             f.write(data); path = f.name
         return await run_in_threadpool(transcribe_file, path)
     except Exception as exc:
+        logging.exception('Speech transcription failed')
         raise HTTPException(503, 'Transcription failed. Check server model availability and audio format.') from exc
     finally:
         if path and os.path.exists(path): os.unlink(path)
