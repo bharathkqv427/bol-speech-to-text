@@ -1,0 +1,24 @@
+﻿databases:
+  - name: bol-db
+    plan: free
+    databaseName: bol
+    user: bol
+    ipAllowList: []
+
+services:
+  - type: web
+    name: bol-speech-to-text
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: bol-db
+          property: connectionString
+      - key: WHISPER_MODEL
+        value: tiny
+      - key: WHISPER_DEVICE
+        value: cpu
+      - key: WHISPER_COMPUTE_TYPE
+        value: int8

@@ -1,6 +1,12 @@
-﻿# Bol — multilingual speech workspace
+# Bol — multilingual speech workspace
 
 Bol is a speech-to-text workspace built for the Procucev hiring assignment. It records short audio chunks in the browser, transcribes them on the server with the open-source `faster-whisper` implementation of Whisper, and lets users create, read, update, delete, search and copy transcripts. Hindi, English and mixed speech are supported by the multilingual model, though recognition quality varies with accents, noise, language switching, model size and chunk boundaries.
+
+## Deploy to Render
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/bharathkqv427/bol-speech-to-text)
+
+The blueprint creates a free web service and PostgreSQL database, subject to your Render account limits. It uses the multilingual tiny model to reduce memory requirements; deployment and Hindi-English accuracy still require verification. Free databases expire and free services sleep when idle. This prototype has no authentication; use only nonsensitive test data. See [DEPLOYMENT.md](DEPLOYMENT.md) for the verification checklist.
 
 ## Run with Docker
 
